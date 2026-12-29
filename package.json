@@ -2,7 +2,7 @@
   "name": "saraha-app-c46",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "main.js",
   "scripts": {
     "dev": "node --watch main.js"
   },
