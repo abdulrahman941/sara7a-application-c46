@@ -1,0 +1,1 @@
+export {default as messagerouter} from "./message.controller.js"
