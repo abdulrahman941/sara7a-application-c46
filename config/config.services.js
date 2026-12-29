@@ -7,7 +7,7 @@ const envpath={
     development:"./dev.env",
     production:"./prod.env",
 }
-const selectedPath=resolve(`./config/${envpath[NODE_ENV] ||envpath.development}`)
+const selectedPath=resolve(`./config/${envpath[NODE_ENV] ||envpath.production}`)
 if(existsSync(selectedPath)){
     dotenv.config({path:selectedPath})
 }
