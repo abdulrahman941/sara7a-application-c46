@@ -1,15 +1,16 @@
-import express from'express'
-import bootstrap from './src/app.controller.js'
-import { port } from './config/config.services.js'
+import express from "express"
+import bootstrap from "./src/app.controller.js"
+import { port } from "./config/config.services.js"
+
 const app = express()
 
-const start = async () => {
-    await bootstrap(app, express)
-    app.get('/', (req, res) => res.send('Hello World!'))
-    app.listen(port, () => console.log(`Example app listening on port ${port}!`))
+await bootstrap(app, express)
+
+if (!process.env.VERCEL) {
+    const serverPort = port || 3000
+    app.listen(serverPort, () => {
+        console.log(`Example app listening on port ${serverPort}!`)
+    })
 }
 
-start().catch((error) => {
-    console.error("Application startup failed:", error.message)
-    process.exitCode = 1
-})
+export default app

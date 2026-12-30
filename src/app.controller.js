@@ -16,7 +16,7 @@ const bootstrap=async(app,express)=>{
     app.use("/api/v1/message",messagerouter)
     app.use("/api/v1/user",userrouter)
 
-    app.all("/*dummy",(req,res)=>{
+    app.use((req,res)=>{
         return NotFoundException("Not found handler!!!")
     })
     app.use(globalErrorHandler)
