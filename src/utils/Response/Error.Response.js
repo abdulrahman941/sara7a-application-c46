@@ -34,8 +34,10 @@ export const InternalServerErrorException = (message="InternalServerError",extra
 export const globalErrorHandler=(err,req,res,next)=>{
     const status=err.status ??500
     if(NODE_ENV==="development"){
+    console.log(stack,err); 
     return res.status(status).json({message:err.message,stack:err.stack,status,extra:err.extra})
     }else{
-    return res.status(status).json({message:err.message,status,extra:err.extra})
+    console.log(stack,err); 
+    return res.status(status).json({message:err.message,status,extra:err.extra})    
     }
 }
