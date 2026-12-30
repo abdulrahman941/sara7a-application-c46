@@ -10,7 +10,7 @@ const envFiles = {
 
 // على Vercel المتغيرات محقونة مسبقًا في process.env؛ نستعمل dotenv محليًا فقط
 if (!process.env.VERCEL) {
-  const targetFile = envFiles[NODE_ENV] || envFiles.development;
+  const targetFile = envFiles[NODE_ENV] || envFiles.production;
   dotenv.config({ path: resolve(`./config/${targetFile}`) });
 }
 
