@@ -1,20 +1,16 @@
 import dotenv from "dotenv"
 import { resolve } from "node:path"
 
-export const NODE_ENV = process.env.NODE_ENV || "production"
 
-const envFiles = {
+export const NODE_ENV = process.env.NODE_ENV || "production";
+
+const envPath = {
   development: "dev.env",
   production: "prod.env",
 };
 
-// على Vercel المتغيرات محقونة مسبقًا في process.env؛ نستعمل dotenv محليًا فقط
-if (!process.env.VERCEL) {
-  const targetFile = envFiles[NODE_ENV] || envFiles.production;
-  dotenv.config({ path: resolve(`./config/${targetFile}`) });
-}
 
-// dotenv.config({ path: resolve(`./config/${envPath.production}`) });
+dotenv.config({ path: resolve(`./config/${envPath.production}`) });
 export const db_uri = process.env.db_uri
 export const port = process.env.port
 export const SALT_ROUND=process.env.SALT_ROUND
