@@ -55,7 +55,7 @@ export const deleteMessage = async (req, res) => {
     throw NotFoundException("message not found")
   }
 
-  if (message.receiver.toString() !== user._id.toString()) {
+  if (message.receiverId.toString() !== user._id.toString()) {
     throw UnauthorizedException("not authorized to delete this message")
   }
 
