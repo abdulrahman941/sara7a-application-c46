@@ -7,11 +7,7 @@ const envpath={
     development:"./dev.env",
     production:"./prod.env",
 }
-const selectedPath=resolve(`./config/${envpath[NODE_ENV] ||envpath.production}`)
-if(existsSync(selectedPath)){
-    dotenv.config({path:selectedPath})
-}
-// dotenv.config({ path: resolve(`./config/${envpath.production}`) });
+dotenv.config({ path: resolve(`./config/${envpath.production}`) });
 export const port=process.env.port||3000
 export const db_uri=process.env.db_uri
 export const SALT_ROUND=process.env.SALT_ROUND
