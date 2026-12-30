@@ -50,7 +50,7 @@ return SuccessResponse({res,status:200,message:message.isFavorite?"add to Favori
 export const deleteMessage = async (req, res) => {
   const user = req.user
   const { messageId } = req.params
-  const message = await findById({ model: MessageModel, id })
+  const message = await findById({ model: MessageModel, messageId })
   if (!message) {
     throw NotFoundException("message not found")
   }
@@ -59,7 +59,7 @@ export const deleteMessage = async (req, res) => {
     throw UnauthorizedException("not authorized to delete this message")
   }
 
-  await deleteOne({ model: MessageModel, filter: { _id: id } })
+  await deleteOne({ model: MessageModel, filter: { _id: messageId } })
   return SuccessResponse({
     res,
     status:200,
@@ -69,7 +69,7 @@ export const deleteMessage = async (req, res) => {
 export const getspecificmessage=async(req,res)=>{
   const {messageId}=req.params
   const user=req.user
-  const message=await findOne({model:MessageModel,filter:{_id:id}})
+  const message=await findOne({model:MessageModel,filter:{_id:messageId}})
   if(!message)throw new NotFoundException("message not found")
   if(message.receiverId.toString()!==user._id.toString())throw new UnauthorizedException("not authorized to view this message")
   return SuccessResponse({res,status:200,message:"Done",data:message})
