@@ -1,15 +1,16 @@
 import dotenv from "dotenv"
-import { existsSync } from "node:fs"
 import {resolve} from "node:path"
 
-export const NODE_ENV=process.env.NODE_ENV ||"development"
-const envpath={
-    development:"./dev.env",
-    production:"./prod.env",
-}
-dotenv.config({ path: resolve(`./config/${envpath.production}`) });
+export const NODE_ENV = process.env.NODE_ENV || "development"
+
+const envFile = NODE_ENV === "production" ? "prod.env" : "dev.env"
+dotenv.config({
+    path: resolve(process.cwd(), "config", envFile),
+    override: false,
+})
+
 export const port=process.env.port||3000
-export const db_uri=process.env.db_uri
+export const db_uri=process.env.DB_URI || process.env.db_uri
 export const SALT_ROUND=process.env.SALT_ROUND
 export const ENC_KEY=process.env.ENC_KEY
 //token
