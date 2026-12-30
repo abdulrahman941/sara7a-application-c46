@@ -1,7 +1,7 @@
 import dotenv from "dotenv"
 import { resolve } from "node:path";
 
-export const NODE_ENV = process.env.NODE_ENV || "development"
+export const NODE_ENV = process.env.NODE_ENV || "production"
 
 const envPath = {
   development: "dev.env",
