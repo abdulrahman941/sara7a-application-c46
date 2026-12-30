@@ -1,4 +1,4 @@
-import { create, findById, findOne } from "../../Database/Models/database.repositry.js"
+import { create, deleteOne, findById, findOne } from "../../Database/Models/database.repositry.js"
 import MessageModel from "../../Database/Models/message.Model.js"
 import UserModel from "../../Database/Models/user.Model.js"
 import { NotFoundException } from "../../utils/Response/Error.Response.js"
