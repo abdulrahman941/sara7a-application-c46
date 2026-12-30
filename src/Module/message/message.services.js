@@ -50,7 +50,7 @@ return SuccessResponse({res,status:200,message:message.isFavorite?"add to Favori
 export const deleteMessage = async (req, res) => {
   const user = req.user
   const { messageId } = req.params
-  const message = await findById({ model: MessageModel, messageId })
+  const message = await findById({ model: MessageModel, id:messageId })
   if (!message) {
     throw NotFoundException("message not found")
   }
