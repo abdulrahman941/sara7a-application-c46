@@ -1,5 +1,5 @@
 import dotenv from "dotenv"
-import { resolve } from "node:path";
+import { resolve } from "node:path"
 
 export const NODE_ENV = process.env.NODE_ENV || "production"
 
@@ -9,7 +9,6 @@ const envPath = {
 };
 
 dotenv.config({ path: resolve(`./config/${envPath.production}`) });
-
 export const db_uri = process.env.db_uri
 export const port = process.env.port
 export const SALT_ROUND=process.env.SALT_ROUND
